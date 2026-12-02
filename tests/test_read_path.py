@@ -1,10 +1,8 @@
-import toppra.cpp
-import toppra.interpolator
 import hpp_toppra_cpp
 import matplotlib.pyplot as plt
 import numpy as np
-import typing as T
-
+import toppra.cpp
+import toppra.interpolator
 from eureka.config.device_config.robots import URRobotConfig
 
 robot_config = URRobotConfig(model="3e")
@@ -124,8 +122,8 @@ class ConstAccel:
 
 def run_toppra(
     path: hpp_toppra_cpp.core.Path,
-    vel_limits: T.Optional[np.ndarray] = None,
-    acc_limits: T.Optional[np.ndarray] = None,
+    vel_limits: np.ndarray | None = None,
+    acc_limits: np.ndarray | None = None,
     N: int = 200,
 ):
     path_wrapper = hpp_toppra_cpp.core.TOPPRAPathWrapper(path)
