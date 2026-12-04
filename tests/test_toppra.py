@@ -1,6 +1,6 @@
-import toppra.cpp
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
+import toppra.cpp
 
 # P(t) = sum_i=0..5( c_i t^i )
 # P(0) = 0 = c_0
