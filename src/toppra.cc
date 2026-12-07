@@ -471,7 +471,10 @@ PathVectorPtr_t TOPPRA::optimize(const PathVectorPtr_t& path) {
   // such as grasps, for their transitions.
   PathVectorPtr_t res =
       PathVector::create(path->outputSize(), path->outputDerivativeSize());
-  for (const PathPtr_t& portion : portions) {
+  value_type t = path->timeRange().first;
+  for (std::size_t i = 0; i < portions.size(); ++i) {
+    const PathPtr_t& portion = portions[i];
+    t += portion->length();
     if (portion->length() <= 1e-9) {
       res->appendPath(portion);
       continue;
@@ -482,7 +485,15 @@ PathVectorPtr_t TOPPRA::optimize(const PathVectorPtr_t& path) {
     PathVectorPtr_t pv =
         PathVector::create(path->outputSize(), path->outputDerivativeSize());
     pv->appendPath(portion);
-    res->concatenate(timeParameterize(pv));
+    try {
+      res->concatenate(timeParameterize(pv));
+    } catch (const std::runtime_error& e) {
+      std::ostringstream oss;
+      oss << "Portion " << i << " of " << portions.size() << ", from "
+          << t - portion->length() << " to " << t
+          << " on the path: " << e.what();
+      throw std::runtime_error(oss.str());
+    }
   }
   return res;
 }
