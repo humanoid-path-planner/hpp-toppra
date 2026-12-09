@@ -1,6 +1,7 @@
 """Python bindings of the TOPPRA path optimizer."""
 
 import unittest
+from itertools import pairwise
 
 import numpy as np
 from pinocchio import SE3
@@ -33,7 +34,7 @@ class TestToppra(unittest.TestCase):
     def path(self, *configurations):
         """Path vector of straight paths of unit length between configurations."""
         path = Vector(1, 1)
-        for q0, q1 in zip(configurations, configurations[1:]):
+        for q0, q1 in pairwise(configurations):
             path.appendPath(
                 StraightPath(
                     self.robot,
